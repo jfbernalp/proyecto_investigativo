@@ -48,7 +48,7 @@ AFILIACION = ("Estudiante de Ciencia de Datos, Fundación Universitaria Cafam (U
               "Semillero de Investigación Codex, ORCID https://orcid.org/0009-0005-2327-8974, Bogotá, Colombia, "
               "juan.bernal@unicafam.edu.co.")
 AUTORES = ("Juan Felipe Bernal Peña", "José Isaías Salas-Hernández")
-AFILIACION_2 = ("Doctor en Ciencias de la Educación, Fundación Universitaria Cafam (UniCafam), Facultad de Ingeniería, "
+AFILIACION_2 = ("Profesor, Fundación Universitaria Cafam (UniCafam), Facultad de Ingeniería, "
                 "Semillero de Investigación Codex (director), ORCID https://orcid.org/0000-0002-6601-2720, Bogotá, "
                 "Colombia, jose.salas@unicafam.edu.co.")
 CORREO_2 = "jose.salas@unicafam.edu.co"
