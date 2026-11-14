@@ -92,3 +92,43 @@ observatorio), no alimentar el análisis.
 
 Antes de cualquier alta: leer términos de uso, User-Agent honesto, corrida piloto de solo lectura (volumen, % con salario,
 duplicados con los portales actuales) y registro en `CAMBIOS_DISENO_BUSQUEDA`.
+
+## Exploración del 14-nov-2026
+
+### Ticjob: descartado sin permiso
+
+Sus condiciones de uso (`/es/disclaimer`, sección 2) dicen: «se prohíbe copiar, descargar, distribuir, alquilar, vender,
+por completo o en parte, esta website». robots.txt no lo restringe, pero las condiciones sí: no se recolecta sin
+autorización escrita (mismo criterio que con LinkedIn).
+
+### Himalayas y Jobicy: implementados (`src/scrapers/himalayas_scraper.py`, `jobicy_scraper.py`)
+
+Condiciones de ambas APIs: uso permitido sin aprobación, con atribución y enlace a la oferta original; no redistribuir a
+otros portales; Jobicy pide no sincronizar más de una vez por hora. Piloto de solo lectura (14-nov, 5 páginas):
+
+| Fuente | Ofertas relevantes | Con salario | Coinciden con la base (título + empresa) |
+|---|---|---|---|
+| Himalayas | 243 (42 solo para Colombia, 40 mundiales) | 16 (7 %) | 17 (15 de Talent.com, 11 de LinkedIn) |
+| Jobicy | 10 (ventana de 7 días) | 2 | 0 |
+
+### Servicio Público de Empleo: fuente de mayor valor
+
+- El buscador (buscadordeempleo.gov.co) es una aplicación web cuyo backend público es
+  `https://www.buscadordeempleo.gov.co/backbue/v1`. Puntos usados: `/filters`, `/vacantes/date`,
+  `/vacantes/resultados?page=N&BUSQUEDA=<texto>` (50 por página). La interfaz ofrece exportar a Excel y CSV.
+- 14-nov-2026: 253 781 vacantes vigentes; última fecha de publicación, 12-nov-2026.
+- Campos estructurados: título, cargo, descripción (truncada a unos 1 000 caracteres), nivel de estudios, **rango
+  salarial en COP**, **meses de experiencia**, sector, departamento y municipio, tipo de contrato, número de plazas,
+  fechas de publicación y vencimiento, y prestadores con la URL de la vacante en su portal de origen.
+- Piloto con 12 búsquedas de roles de datos (hasta 8 páginas cada una): **667 vacantes relevantes únicas**, **442 con
+  rango salarial (66 %)**, experiencia en meses declarada en el 83 %. Roles: analista 363, BI 94, ingeniero 92,
+  científico 47, ML 30.
+- **Superposición:** 589 de las 667 (88 %) también están publicadas en CompuTrabajo (342), ElEmpleo (197, vía
+  LeaderSearch) o Magneto (49). Las 78 restantes vienen de bolsas universitarias, cajas de compensación y alcaldías.
+  La URL de origen permite deduplicar contra los portales actuales de forma exacta.
+- **Hallazgo sobre cobertura:** en noviembre el observatorio recolectó 15 ofertas de CompuTrabajo y 68 de ElEmpleo; el
+  SPE muestra 342 y 197 vacantes de datos de esos portales. El diseño de búsqueda actual (un rol, «científico de datos»,
+  5 páginas) capta una fracción del mercado que esos mismos portales publican.
+- robots.txt: no existe (404). Condiciones de uso del buscador: no se localizaron (el PDF enlazado desde el sitio
+  devuelve 404). Es información de una entidad pública (Ley 1712 de 2014, acceso a la información pública), pero
+  conviene confirmarlo con la Unidad del SPE antes de una recolección periódica.

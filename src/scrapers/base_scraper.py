@@ -9,6 +9,38 @@ from typing import List, Dict, Any, Optional, Sequence
 ESPERAS_REINTENTO_SEG = (10, 30, 60)
 CODIGOS_REINTENTABLES = {429, 500, 502, 503, 504}
 
+# Periodos de las APIs remotas → los que entiende limpiar_salario_numerico(), con factor a ese periodo
+PERIODOS_SALARIO = {
+    "annual": ("yearly", 1), "yearly": ("yearly", 1), "year": ("yearly", 1),
+    "monthly": ("monthly", 1), "month": ("monthly", 1),
+    "weekly": ("monthly", 52 / 12), "week": ("monthly", 52 / 12),
+    "fortnightly": ("monthly", 26 / 12), "biweekly": ("monthly", 26 / 12),
+    "hourly": ("hourly", 1), "hour": ("hourly", 1),
+}
+MONEDAS_SALARIO = ("USD", "EUR", "GBP", "CAD")
+
+
+def texto_salario_api(minimo, maximo, moneda, periodo) -> str:
+    """
+    Salario estructurado de una API ({min, max, moneda, periodo}) al formato de limpiar_salario_numerico():
+    'USD 5.200 a 6.000 (monthly)'. Sin dato si falta el monto, si la moneda no tiene tasa de cambio o si el monto
+    es inverosímil para su periodo (p. ej. un anual de 7.800.000 «USD» que en realidad estaba en yenes).
+    """
+    sin_dato = "A convenir / No especificado"
+    valores = [float(v) for v in (minimo, maximo) if v not in (None, "", 0, "0")]
+    moneda = (moneda or "").upper()
+    periodo, factor = PERIODOS_SALARIO.get(str(periodo or "annual").lower(), (None, None))
+    if not valores or moneda not in MONEDAS_SALARIO or periodo is None:
+        return sin_dato
+    valores = [v * factor for v in valores]
+    techo = {"yearly": 1_000_000, "monthly": 100_000, "hourly": 1_000}[periodo]
+    piso = {"yearly": 1_000, "monthly": 100, "hourly": 1}[periodo]
+    if max(valores) > techo or min(valores) < piso:
+        return sin_dato
+    fmt = lambda v: f"{v:,.0f}".replace(",", ".")
+    rango = f"{fmt(min(valores))} a {fmt(max(valores))}" if len(set(valores)) > 1 else fmt(valores[0])
+    return f"{moneda} {rango} ({periodo})"
+
 
 class BaseScraper(ABC):
     """

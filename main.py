@@ -17,7 +17,8 @@ import pandas as pd
 
 def run_scrapers(role="cientifico-de-datos", max_pages=DEFAULT_MAX_PAGES):
     """
-    Ejecuta los scrapers activos (CompuTrabajo + ElEmpleo + Get on Board + Talent.com + Magneto + Remotive),
+    Ejecuta los scrapers activos (CompuTrabajo + ElEmpleo + Get on Board + Talent.com + Magneto + Remotive +
+    Himalayas + Jobicy),
     consolida los registros y los guarda en Excel y en la Base de Datos.
     """
     from src.scrapers.computrabajo_scraper import CompuTrabajoScraper
@@ -26,6 +27,8 @@ def run_scrapers(role="cientifico-de-datos", max_pages=DEFAULT_MAX_PAGES):
     from src.scrapers.getonboard_scraper import GetOnBoardScraper
     from src.scrapers.talent_scraper import TalentScraper
     from src.scrapers.remotive_scraper import RemotiveScraper
+    from src.scrapers.himalayas_scraper import HimalayasScraper
+    from src.scrapers.jobicy_scraper import JobicyScraper
     db = DatabaseManager()
     
     # Torre.ai desactivado (24-oct-2026): su API pública de búsqueda responde 400 y el sitio usa
@@ -35,13 +38,17 @@ def run_scrapers(role="cientifico-de-datos", max_pages=DEFAULT_MAX_PAGES):
     # («Disallow: /» para todo agente). Se pidió permiso a whitelist-crawl@linkedin.com el 10-nov-2026; hasta recibir una
     # autorización escrita no se consulta. Los datos ya recolectados (sep–nov 2026) se conservan en el histórico.
     # Para reactivarlo con autorización: volver a importar LinkedInScraper y agregarlo a esta lista.
+    # Himalayas y Jobicy (APIs públicas de empleo remoto, atribución obligatoria) desde el 14-nov-2026: registrados en
+    # CAMBIOS_DISENO_BUSQUEDA; las cifras del Artículo 1 se reproducen con scripts/cifras_articulo1.py (siete fuentes).
     scrapers = [
         CompuTrabajoScraper(),
         ElEmpleoScraper(),
         GetOnBoardScraper(),
         TalentScraper(),
         MagnetoScraper(),
-        RemotiveScraper()
+        RemotiveScraper(),
+        HimalayasScraper(),
+        JobicyScraper()
     ]
     
     todas_las_ofertas = []

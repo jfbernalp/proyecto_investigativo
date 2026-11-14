@@ -7,6 +7,9 @@ from .getonboard_scraper import GetOnBoardScraper
 from .torre_scraper import TorreScraper
 from .linkedin_scraper import LinkedInScraper
 from .talent_scraper import TalentScraper
+from .remotive_scraper import RemotiveScraper
+from .himalayas_scraper import HimalayasScraper
+from .jobicy_scraper import JobicyScraper
 
 __all__ = [
     "BaseScraper",
@@ -17,5 +20,8 @@ __all__ = [
     "GetOnBoardScraper",
     "TorreScraper",
     "LinkedInScraper",
-    "TalentScraper"
+    "TalentScraper",
+    "RemotiveScraper",
+    "HimalayasScraper",
+    "JobicyScraper"
 ]

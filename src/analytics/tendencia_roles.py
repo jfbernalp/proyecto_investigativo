@@ -31,7 +31,9 @@ MIN_CORTES_TENDENCIA = 3
 # Cambios en los términos de búsqueda de un portal (mes desde el que rige el diseño nuevo). Comparar un
 # mes con otro de diseño distinto mediría el cambio del scraper, no del mercado: ese portal se excluye.
 # LinkedIn: 2026-10-17 (60ff450) pasó de buscar solo "científico de datos" a incluir analista e ingeniero.
-CAMBIOS_DISENO_BUSQUEDA = {"LinkedIn": [202610]}
+# Himalayas y Jobicy: alta con una recolección extraordinaria a mediados de noviembre de 2026 (los demás portales se
+# recolectan el día 1); desde diciembre entran en el corte regular, así que noviembre no se compara con diciembre.
+CAMBIOS_DISENO_BUSQUEDA = {"LinkedIn": [202610], "Himalayas": [202612], "Jobicy": [202612]}
 
 EMERGENTE, DESCENSO, NUEVO, SIN_CAMBIO, NO_EVALUABLE = (
     "Emergente", "En descenso", "Nuevo", "Sin cambio concluyente", "No evaluable (pocas ofertas)")
