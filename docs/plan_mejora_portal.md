@@ -129,7 +129,7 @@ Fuente: `data/analytics/robustez_primas.json` (n = 176) y conteo de avisos local
   dato de inmediato.
 - **Roles.** Inteligencia de negocios tiene 7 avisos con salario (mínimo 20 para evaluar su prima).
 
-### 5.2 Candidatos (robots.txt revisado el 14-nov-2026)
+### 5.2 Candidatos (robots.txt revisado el 14-nov-2026; inventario completo en `docs/portales_candidatos.md`)
 
 | Portal | Mercado | robots.txt | Riesgo y nota | Prioridad |
 |---|---|---|---|---|
