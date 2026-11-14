@@ -30,10 +30,10 @@ for m in parrafos:
     p, x = m.group(0), texto(m.group(0))
     if x == "TÍTULO EN ESPAÑOL": n = fijar(p, {0: T.TITULO_ES})
     elif x == "TÍTULO EN INGLÉS": n = fijar(p, {0: T.TITULO_EN})
-    elif x.startswith("Autor1"): n = fijar(p, {0: "Juan Felipe Bernal Peña", 1: "1"})
+    elif x.startswith("Autor1"): n = fijar(p, {0: T.AUTORES[0], 1: "1", 2: ", " + T.AUTORES[1], 3: "2"})
     elif x.startswith("Último nivel"):
         afiliaciones += 1
-        n = fijar(p, {0: T.AFILIACION}) if afiliaciones == 1 else ""
+        n = {1: lambda: fijar(p, {0: T.AFILIACION}), 2: lambda: fijar(p, {0: T.AFILIACION_2})}.get(afiliaciones, lambda: "")()
     elif x.startswith("Resumen:"): n = fijar(p, {0: "Resumen:", 1: " " + T.RESUMEN})
     elif x.startswith("Palabras clave:"): n = fijar(p, {0: "Palabras clave:", 1: " " + T.PALABRAS})
     elif x.startswith("Abstract:"): n = fijar(p, {0: "Abstract:", 1: " " + T.ABSTRACT})
@@ -44,12 +44,15 @@ for a, b, n in sorted(reemplazos, reverse=True):
     t = t[:a] + n + t[b:]
 
 # Tabla de autores: primera fila vacía después del encabezado → nombre y correo (documento y teléfono: Juan)
-filas = list(re.finditer(r'<w:tr[ >].*?</w:tr>', t, re.S))
-for f in filas:
+autores = [(T.AUTORES[0], "juan.bernal@unicafam.edu.co"), (T.AUTORES[1], T.CORREO_2)]
+while autores:
+  nombre, correo = autores.pop(0)
+  filas = list(re.finditer(r'<w:tr[ >].*?</w:tr>', t, re.S))
+  for f in filas:
     if not texto(f.group(0)).strip():
         celdas = list(re.finditer(r'<w:tc>.*?</w:tc>', f.group(0), re.S))
         fila = f.group(0)
-        for idx, valor in sorted(((0, "Juan Felipe Bernal Peña"), (3, "juan.bernal@unicafam.edu.co")), reverse=True):
+        for idx, valor in sorted(((0, nombre), (3, correo)), reverse=True):
             c = celdas[idx]
             nueva = re.sub(r'(<w:p[ >].*?)(</w:p>)', lambda m: m.group(1) + f'<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="18"/></w:rPr><w:t>{valor}</w:t></w:r>' + m.group(2), c.group(0), count=1, flags=re.S)
             fila = fila[:c.start()] + nueva + fila[c.end():]

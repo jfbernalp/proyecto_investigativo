@@ -19,13 +19,18 @@ Fuente de cada cifra: articulo1_borrador.md (script y corte). [PENDIENTE: …] =
 -->
 
 ::: {custom-style="Author"}
-Juan Felipe Bernal Peña^1^
+Juan Felipe Bernal Peña^1^, José Isaías Salas-Hernández^2^
 :::
 
 ::: {custom-style="Author"}
 *^1^ Estudiante del programa de Ciencia de Datos, Facultad de Ingeniería, Semillero de Investigación Codex, Fundación
 Universitaria Cafam (UniCafam),
 Bogotá, Colombia. Correo: juan.bernal@unicafam.edu.co. ORCID: https://orcid.org/0009-0005-2327-8974.*
+:::
+
+::: {custom-style="Author"}
+*^2^ [PENDIENTE: nivel de formación], Director del Semillero de Investigación Codex, Fundación Universitaria Cafam
+(UniCafam), Bogotá, Colombia. Correo: [PENDIENTE]. ORCID: [PENDIENTE].*
 :::
 
 **Resumen**--- **Antecedentes:** las instituciones de educación superior deben ajustar sus programas en datos a un
@@ -339,10 +344,10 @@ residual son los avisos repetidos entre portales (dos pares).
 afirmaciones atómicas [@min2023factscore] y se extrajo una muestra estratificada de 174: todas las marcadas (54), 80
 revisadas sin marca y 40 números que el verificador no revisa. Se etiquetaron a ciegas frente a la condición y al
 modelo, en cuatro categorías: respaldada, mal atribuida, sin respaldo y no verificable. Etiquetó una persona distinta
-del autor. Para validar esas etiquetas, el autor reetiquetó a ciegas, sin ver la planilla principal, una submuestra aleatoria estratificada de
+de los autores. Para validar esas etiquetas, el primer autor reetiquetó a ciegas, sin ver la planilla principal, una submuestra aleatoria estratificada de
 40 cifras (15 marcadas, 15 revisadas sin marca y 10 no revisadas), y se midió el acuerdo con κ de Cohen. Como la franja
 no revisada aportó solo 4 cifras de mercado, se hizo además una inspección focal: esa franja se dividió según una pista
-textual de mercado junto al número («n =», ofertas, salario, COP, %, prima o corte), y el autor etiquetó a ciegas 60
+textual de mercado junto al número («n =», ofertas, salario, COP, %, prima o corte), y el primer autor etiquetó a ciegas 60
 números adicionales de la subfranja con pista; los 40 de la muestra original se posestratificaron con la misma
 regla. Quince etiquetas de esa inspección contradecían la guía o el contexto (12 fragmentos de la fecha de corte
 etiquetados como cifras de mercado y 3 cifras que sí estaban en el contexto) y se corrigieron con su justificación
@@ -642,10 +647,10 @@ lo que permite auditar y reproducir los cálculos, pero no replicar el corpus de
 pero cuando las estimaciones puntuales ya eran públicas, por lo que no es un margen prerregistrado en sentido estricto;
 por eso se reportan también los márgenes mínimos. La referencia de extracción proviene de un anotador principal, con
 un segundo anotador en el 35 % de los avisos; el acuerdo fue sustancial, pero no perfecto, y el anotador principal es
-también el autor del sistema, aunque anotó sin ver su salida; él mismo adjudicó los desacuerdos, sin un tercer
+también el primer autor y autor del sistema, aunque anotó sin ver su salida; él mismo adjudicó los desacuerdos, sin un tercer
 evaluador externo. El LLM de E6 se evaluó con un solo modelo y una sola
 ejecución. La auditoría del etiquetado de E4 cubre el 23 % de la muestra, y tanto esa auditoría como la inspección
-focal las hizo el autor del sistema.
+focal las hizo el primer autor.
 
 # V. CONCLUSIONES {-}
 
@@ -685,16 +690,15 @@ equivalencia con un margen prerregistrado y más ofertas.
 
 # VII. AGRADECIMIENTOS O FINANCIAMIENTO {-}
 
-Esta investigación se realizó con recursos propios del autor y no recibió financiación de entidades públicas,
-comerciales o sin ánimo de lucro. El autor agradece a José Isaias Sala Hernandez, director del Semillero de
-Investigación Codex de UniCafam, quien propuso la idea de este proyecto y lo ha acompañado durante todo el proceso, y a
-Eva María Bernal, quien actuó como segunda anotadora en la construcción de la referencia de evaluación y etiquetó las
+Esta investigación se realizó con recursos propios de los autores y no recibió financiación de entidades públicas,
+comerciales o sin ánimo de lucro. Los autores agradecen a Eva María Bernal, quien actuó como segunda anotadora en la construcción de la referencia de evaluación y etiquetó las
 cifras de E4.
 
 **Contribución de autoría (CRediT).** Juan Felipe Bernal Peña: conceptualización, curación de datos, análisis formal,
 investigación, metodología, software, visualización, redacción del borrador original y redacción, revisión y edición.
+José Isaías Salas-Hernández: conceptualización, supervisión y redacción, revisión y edición.
 
-**Conflicto de intereses.** El autor declara que no existen conflictos de intereses relacionados con este trabajo.
+**Conflicto de intereses.** Los autores declaran que no existen conflictos de intereses relacionados con este trabajo.
 
 **Disponibilidad de datos y código.** El código del observatorio, los scripts de evaluación y los resultados agregados
 están disponibles en <https://github.com/jfbernalp/proyecto_investigativo>, versión `v0.14.0-articulo`. Los
@@ -705,12 +709,12 @@ a la base, pero un tercero no puede replicar el corpus. Sí se publican los dos 
 generadas y los resultados de E4, con los que se pueden repetir la verificación y las métricas de ambas evaluaciones.
 
 **Uso de inteligencia artificial generativa.** Gemini 4 Argon y Gemini 3.8 Flash (Google) forman parte del artefacto
-evaluado y se usaron en las evaluaciones E5 y E6. El autor utilizó Claude (Anthropic) como asistente de programación,
+evaluado y se usaron en las evaluaciones E5 y E6. El primer autor utilizó Claude (Anthropic) como asistente de programación,
 análisis y redacción de borradores; todas las cifras provienen de scripts reproducibles del repositorio y fueron
-verificadas por el autor, y las referencias se verificaron contra los registros de Crossref y DataCite. Scopus AI se
+verificadas por el primer autor, y las referencias se verificaron contra los registros de Crossref y DataCite. Scopus AI se
 usó solo para orientar la búsqueda bibliográfica, no como fuente. Quien etiquetó las cifras de E4 se apoyó en una
 herramienta de IA generativa; una auditoría humana ciega de 40 de esas cifras mostró un acuerdo sustancial
-($\kappa$ = 0,80). El autor asume plena responsabilidad por el
+($\kappa$ = 0,80). Los autores asumen plena responsabilidad por el
 contenido.
 
 # VIII. REFERENCIAS {-}

@@ -47,6 +47,10 @@ KEYWORDS = ("labor market, data science, job postings, generative artificial int
 AFILIACION = ("Estudiante de Ciencia de Datos, Fundación Universitaria Cafam (UniCafam), Facultad de Ingeniería, "
               "Semillero de Investigación Codex, ORCID https://orcid.org/0009-0005-2327-8974, Bogotá, Colombia, "
               "juan.bernal@unicafam.edu.co.")
+AUTORES = ("Juan Felipe Bernal Peña", "José Isaías Salas-Hernández")
+AFILIACION_2 = ("[PENDIENTE: nivel de formación], Fundación Universitaria Cafam (UniCafam), Director del Semillero de "
+                "Investigación Codex, ORCID [PENDIENTE], Bogotá, Colombia, [PENDIENTE: correo].")
+CORREO_2 = "[PENDIENTE: correo]"
 
 if __name__ == "__main__":
     for n, t in (("título es", TITULO_ES), ("título en", TITULO_EN), ("resumen", RESUMEN), ("abstract", ABSTRACT)):
