@@ -29,8 +29,9 @@ Bogotá, Colombia. Correo: juan.bernal@unicafam.edu.co. ORCID: https://orcid.org
 :::
 
 ::: {custom-style="Author"}
-*^2^ [PENDIENTE: nivel de formación], Director del Semillero de Investigación Codex, Fundación Universitaria Cafam
-(UniCafam), Bogotá, Colombia. Correo: [PENDIENTE]. ORCID: [PENDIENTE].*
+*^2^ Doctor en Ciencias de la Educación, profesor de la Facultad de Ingeniería y director del Semillero de Investigación
+Codex, Fundación Universitaria Cafam (UniCafam), Bogotá, Colombia. Correo: [PENDIENTE]. ORCID:
+https://orcid.org/0000-0002-6601-2720.*
 :::
 
 **Resumen**--- **Antecedentes:** las instituciones de educación superior deben ajustar sus programas en datos a un
