@@ -50,8 +50,8 @@ AFILIACION = ("Estudiante de Ciencia de Datos, Fundación Universitaria Cafam (U
 AUTORES = ("Juan Felipe Bernal Peña", "José Isaías Salas-Hernández")
 AFILIACION_2 = ("Doctor en Ciencias de la Educación, Fundación Universitaria Cafam (UniCafam), Facultad de Ingeniería, "
                 "Semillero de Investigación Codex (director), ORCID https://orcid.org/0000-0002-6601-2720, Bogotá, "
-                "Colombia, [PENDIENTE: correo].")
-CORREO_2 = "[PENDIENTE: correo]"
+                "Colombia, jose.salas@unicafam.edu.co.")
+CORREO_2 = "jose.salas@unicafam.edu.co"
 
 if __name__ == "__main__":
     for n, t in (("título es", TITULO_ES), ("título en", TITULO_EN), ("resumen", RESUMEN), ("abstract", ABSTRACT)):
