@@ -223,9 +223,8 @@ caja(s, 0.7, 6.95, 11.9, 0.4, ["Ética: se revisó el robots.txt de cada fuente;
                                "se excluyó y se le pidió permiso."], tam=12, color=GRIS)
 
 # Resultados: el discurso de la parte 6 se reparte por indicación [Señalar …]
-partes6 = [limpiar(p) for p in re.split(r"(?=\[Señalar)|(?=✂)", discurso[6]) if limpiar(p)]
-notas_e5 = " ".join(partes6[:2])
-notas_e4, notas_ext, notas_merc = partes6[2], partes6[3], partes6[4]
+texto6 = re.sub(r"✂ (\[Señalar[^\]]*\])", r"\1 ✂ ", discurso[6])     # la marca ✂ va dentro de su parte
+notas_e5, notas_e4, notas_ext, notas_merc = [limpiar(p) for p in re.split(r"(?=\[Señalar)", texto6) if limpiar(p)]
 
 # ── 6. Anclaje (E5) ─────────────────────────────────────────────────────────
 s = nueva(notas_e5)
