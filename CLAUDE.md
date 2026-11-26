@@ -190,5 +190,12 @@ Corte **2026-11-01** (fuentes: `/api/kpis`, `scripts/revisar_corte.py`, log de l
   - aviso de IA en los Excel MIG;
   - contenedor sin root;
   - evaluar mover el cron a Hetzner.
-- **Corte de diciembre (1-dic-2026):** primera comparación mes a mes limpia (una corrida contra una).
+- **Corte de diciembre (1-dic-2026):** primera comparación mes a mes limpia (una corrida contra una). Corre con `main` sin
+  cambios (6 portales), por decisión del 26-nov-2026.
+- **Regla de comparabilidad (26-nov-2026):** núcleo local con diseño congelado; módulo internacional aparte; SPE solo como
+  referencia; cambios de diseño (fuentes, roles, páginas, dominios) solo en enero, con un mes en paralelo. Detalle en
+  `docs/plan_mejora_portal.md` §5bis.
+- **Cambio de enero de 2027:** Himalayas y Jobicy (listos en la rama `plan-mejora-portal`), búsqueda local con los tres
+  roles, ajustes de reglas y posible dominio nuevo de seguridad y salud en el trabajo (serie separada; falta definir
+  propósito y roles).
   Confirmar la prima de Excel Avanzado.

@@ -155,6 +155,36 @@ actuales, y registrar el alta en `CAMBIOS_DISENO_BUSQUEDA` para no comparar mese
    portales comparables.
 3. Normalización de salario en USD con tasa fechada para las fuentes remotas.
 
+## 5bis. Regla de comparabilidad (decisión de Juan, 26-nov-2026)
+
+Agregar fuentes sobre la marcha impide distinguir un cambio del mercado de un cambio de lo recolectado. Regla:
+
+| Componente | Fuentes | Regla |
+|---|---|---|
+| Núcleo local (series del mercado colombiano) | CompuTrabajo, ElEmpleo, Magneto, Talent.com | Diseño de búsqueda congelado; es lo único que se compara entre meses |
+| Módulo internacional | GetOnBoard, Remotive (y desde enero Himalayas, Jobicy) | Serie aparte; no se mezcla con el núcleo local |
+| Referencia externa | Servicio Público de Empleo | No entra en las series: cobertura y calibración |
+| Cambios de diseño (fuentes nuevas, roles, páginas, dominios) | — | Solo en enero, una vez al año, con un mes de corrida en paralelo (diseño viejo y nuevo) y registro en `CAMBIOS_DISENO_BUSQUEDA` |
+
+Aplicación inmediata: el corte del 1-dic-2026 corre con `main` sin cambios (6 portales, mismo diseño que noviembre), para
+la primera comparación mes a mes limpia. Himalayas y Jobicy (rama `plan-mejora-portal`) entran en el cambio de enero.
+
+### Alcance previsto del cambio de enero de 2027
+
+1. Himalayas y Jobicy en el módulo internacional.
+2. Búsqueda local ampliada: los tres roles de datos y más páginas (el SPE mostró que el diseño actual capta una fracción
+   de lo que publican los mismos portales).
+3. Ajustes de reglas de la fase P2 (NLP/LLM, estadística, años de experiencia) y, si se decide, «Inglés» y
+   «Arquitecto de datos».
+4. **Posible dominio nuevo: seguridad y salud en el trabajo (SST).** Es otro mercado, no una ampliación de los roles de
+   datos: necesita su propio filtro de relevancia (hoy `es_oferta_relevante` solo acepta roles de datos), su
+   taxonomía de requisitos (p. ej. SG-SST, Decreto 1072 de 2015, ISO 45001, licencia en SST, curso de 50 horas), su
+   clasificador de roles y su contexto de mercado. Debe ser una serie y un tablero separados desde su primer mes, sin
+   mezclarse con los indicadores de datos. Pendiente: definir con Juan el propósito (programa de UniCafam al que
+   apoyaría), los roles objetivo y si el SPE sirve como fuente principal, ya que publica vacantes de todos los sectores
+   con rango salarial.
+5. Mes de corrida en paralelo: enero con el diseño viejo y el nuevo; la serie empalmada empieza en febrero.
+
 ## 6. Secuencia propuesta y decisiones pendientes de Juan
 
 | Orden | Trabajo | Necesita |
