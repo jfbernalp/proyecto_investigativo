@@ -219,12 +219,14 @@ for i, (n, d) in enumerate([("472", "avisos únicos de 7 portales"), ("105", "av
     x = 0.7 + i * 3.05
     caja(s, x, 5.55, 2.9, 0.75, [[(n, {"negrita": True, "color": ROJO})]], tam=36)
     caja(s, x, 6.3, 2.8, 0.6, [d], tam=14, color=GRIS)
-caja(s, 0.7, 6.95, 11.9, 0.4, ["Ética: se revisó el robots.txt de cada fuente; LinkedIn, que prohíbe el acceso automatizado, "
-                               "se excluyó y se le pidió permiso."], tam=12, color=GRIS)
+caja(s, 0.7, 6.95, 11.9, 0.4, ["Legal y ético: Ley 1581 de 2012 (correos y teléfonos enmascarados; solo agregados). robots.txt "
+                               "como línea base: LinkedIn se excluyó y se le pidió permiso."], tam=12, color=GRIS)
 
 # Resultados: el discurso de la parte 6 se reparte por indicación [Señalar …]
-texto6 = re.sub(r"✂ (\[Señalar[^\]]*\])", r"\1 ✂ ", discurso[6])     # la marca ✂ va dentro de su parte
-notas_e5, notas_e4, notas_ext, notas_merc = [limpiar(p) for p in re.split(r"(?=\[Señalar)", texto6) if limpiar(p)]
+texto6 = discurso[6].replace("✂ [Diapositiva", "[Diapositiva")
+notas_e5, notas_e4, notas_ext, notas_merc = [limpiar(p) for p in re.split(r"(?=\[(?:Señalar|Diapositiva))", texto6)
+                                             if limpiar(p)]
+notas_ext = "(Diapositiva de respaldo: solo si preguntan por la extracción) " + notas_ext
 
 # ── 6. Anclaje (E5) ─────────────────────────────────────────────────────────
 s = nueva(notas_e5)
@@ -363,6 +365,12 @@ caja(s, 0.7, 3.7, 8.6, 3.2, [
 ], tam=18, espacio=4)
 s.shapes.add_picture(str(QR), Inches(9.9), Inches(3.0), Inches(2.8), Inches(2.8)).name = "QR jfbernalp.dev"
 caja(s, 9.9, 5.9, 2.8, 0.5, ["Escanee para ver el observatorio"], tam=12, color=GRIS, alinear=PP_ALIGN.CENTER)
+
+# La extracción queda como diapositiva de respaldo, después del cierre
+orden = prs.slides._sldIdLst
+respaldo = orden[7]
+orden.remove(respaldo)
+orden.append(respaldo)
 
 prs.save(SALIDA)
 print("Presentación:", SALIDA, "·", len(prs.slides), "diapositivas")
