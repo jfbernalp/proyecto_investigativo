@@ -62,14 +62,16 @@ Portales ──► src/scrapers/* ──► src/processing/* ──► Supabase 
                                                       ─► portal: aprobar / rechazar / ajustar / nueva propuesta
 ```
 
-- **Scrapers activos:** CompuTrabajo, ElEmpleo, GetOnBoard, Talent.com, Magneto y Remotive (API
-  pública; requiere atribución, que está en el pie de la landing). Torre.ai está desactivado (solo hay
-  datos de sep-2026). Glassdoor se descartó (Cloudflare y robots.txt).
-- **LinkedIn pausado (10-nov-2026, `main` b1edf21):** su robots.txt prohíbe el acceso automatizado sin permiso expreso.
-  Se pidió permiso a whitelist-crawl@linkedin.com; no se consulta hasta recibir autorización escrita. Los datos
-  sep–nov 2026 se conservan (435 ofertas). Desde diciembre las comparaciones entre meses lo excluyen solas.
-- **Cambios de diseño de búsqueda:** LinkedIn amplió sus términos el 17-oct-2026 (`60ff450`). Al
-  comparar meses hay que excluirlo (`CAMBIOS_DISENO_BUSQUEDA` en `src/analytics/tendencia_roles.py`).
+- **Scrapers activos (9 portales desde dic-2026):** CompuTrabajo, ElEmpleo, GetOnBoard, LinkedIn, Talent.com, Magneto,
+  Remotive, Himalayas y Jobicy (estos tres últimos por API pública; requieren atribución, que está en el pie de la
+  landing y en el tablero). Torre.ai está desactivado (solo hay datos de sep-2026). Glassdoor se descartó (Cloudflare y
+  robots.txt).
+- **LinkedIn reactivado (28-nov-2026):** mantiene la serie longitudinal (sep–dic 2026; 435 ofertas sep–nov). Las cifras
+  del Artículo 1 (sin LinkedIn) se reproducen de forma independiente con `scripts/cifras_articulo1.py`.
+- **Cambios de diseño de búsqueda y altas de portales:** LinkedIn amplió sus términos el 17-oct-2026 (`60ff450`);
+  Himalayas y Jobicy entran en el corte regular en diciembre (`202612`). Al comparar meses se excluyen automáticamente
+  los portales cuyo diseño cambió o que recién entraron (`CAMBIOS_DISENO_BUSQUEDA` en `src/analytics/tendencia_roles.py`
+  y `portales_comparables` en `src/ai_curriculum/contexto_mercado.py`).
 - **Base de datos:**
   - tablas protegidas append-only con triggers: `dim_ofertas`, `fact_extracciones_historico`,
     `fact_habilidades_historico`, `ofertas_raw_historico`;
@@ -190,8 +192,9 @@ Corte **2026-11-01** (fuentes: `/api/kpis`, `scripts/revisar_corte.py`, log de l
   - aviso de IA en los Excel MIG;
   - contenedor sin root;
   - evaluar mover el cron a Hetzner.
-- **Corte de diciembre (1-dic-2026):** primera comparación mes a mes limpia (una corrida contra una). Corre con `main` sin
-  cambios (6 portales), por decisión del 26-nov-2026.
+- **Corte de diciembre (1-dic-2026):** primera comparación mes a mes limpia (una corrida contra una). Corre con los 9
+  scrapers activos (7 comparables nov→dic: CompuTrabajo, ElEmpleo, GetOnBoard, LinkedIn, Talent.com, Magneto y Remotive;
+  más Himalayas y Jobicy excluidos de la variación nov→dic por `CAMBIOS_DISENO_BUSQUEDA`).
 - **Regla de comparabilidad (26-nov-2026):** núcleo local con diseño congelado; módulo internacional aparte; SPE solo como
   referencia; cambios de diseño (fuentes, roles, páginas, dominios) solo en enero, con un mes en paralelo. Detalle en
   `docs/plan_mejora_portal.md` §5bis.

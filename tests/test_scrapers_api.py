@@ -40,6 +40,59 @@ def test_portales_nuevos_son_mercado_internacional(portal):
     assert detectar_moneda_y_mercado(portal, "A convenir / No especificado")[1] == MERCADO_INTERNACIONAL
 
 
+def test_nueve_scrapers_activos_y_comparabilidad_diciembre(monkeypatch):
+    """Verifica que main.run_scrapers ejecute los 9 portales (incluido LinkedIn) y que tendencia_roles excluya
+    Himalayas y Jobicy en la comparación 202611 -> 202612 mientras mantiene LinkedIn y los 6 portales base."""
+    import pandas as pd
+    import main as m
+    from src.analytics.tendencia_roles import portales_comparables
+
+    ejecutados = []
+
+    class DBFalsa:
+        def registrar_raw_historico(self, df):
+            pass
+
+        def guardar_dataframe(self, df, table_name):
+            pass
+
+        def ejecutar_consulta(self, sql):
+            return pd.DataFrame()
+
+    monkeypatch.setattr(m, "DatabaseManager", DBFalsa)
+    monkeypatch.setattr(m.pd.DataFrame, "to_excel", lambda self, *a, **k: None)
+
+    for cls_name in ("CompuTrabajoScraper", "ElEmpleoScraper", "MagnetoScraper", "GetOnBoardScraper",
+                     "LinkedInScraper", "TalentScraper", "RemotiveScraper", "HimalayasScraper", "JobicyScraper"):
+        import src.scrapers as sc
+        cls = getattr(sc, cls_name)
+        monkeypatch.setattr(cls, "scrape", lambda self, role="", max_pages=1: (
+            ejecutados.append(self.portal_name) or [{
+                "Portal": self.portal_name, "Rol_Buscado": role, "Codigo": "1",
+                "Nombre Oferta": "Data Scientist", "Empresa": "Acme", "Ubicacion": "Colombia",
+                "Salario": "A convenir", "Modalidad": "Remoto", "Fecha Publicacion": "2026-12-01",
+                "Descripcion": "x" * 250, "Requisitos": "SQL", "URL": "https://example.com/1"
+            }]
+        ))
+
+    m.run_scrapers(role="cientifico-de-datos", max_pages=1)
+    assert ejecutados == [
+        "CompuTrabajo", "ElEmpleo", "GetOnBoard", "LinkedIn",
+        "Talent.com", "Magneto", "Remotive", "Himalayas", "Jobicy"
+    ]
+
+    # Simular ofertas en nov (202611) y dic (202612)
+    portales_nov = ["CompuTrabajo", "ElEmpleo", "GetOnBoard", "LinkedIn", "Talent.com", "Magneto", "Remotive",
+                    "Himalayas", "Jobicy"]
+    df_hist = pd.DataFrame(
+        [{"mes_periodo": 202611, "portal": p} for p in portales_nov] +
+        [{"mes_periodo": 202612, "portal": p} for p in portales_nov]
+    )
+    comp, excl = portales_comparables(df_hist, 202612, 202611)
+    assert comp == sorted(["CompuTrabajo", "ElEmpleo", "GetOnBoard", "LinkedIn", "Talent.com", "Magneto", "Remotive"])
+    assert excl == ["Himalayas", "Jobicy"]
+
+
 def _himalayas(titulo, paises, **extra):
     return {"title": titulo, "description": "<p>SQL y Python</p>", "companyName": "Acme", "locationRestrictions": paises,
             "minSalary": None, "maxSalary": None, "currency": None, "salaryPeriod": "annual", "pubDate": 1794205588,
