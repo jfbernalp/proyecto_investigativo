@@ -30,6 +30,9 @@ DEFAULT_HEADERS = {
     "Referer": "https://co.computrabajo.com/"
 }
 
+# Agente honesto para las fuentes nuevas (APIs públicas): identifica al observatorio y su propósito
+OBSERVATORIO_USER_AGENT = "ObservatorioMercadoLaboralDatos/1.0 (+https://jfbernalp.dev; investigacion academica)"
+
 # Parámetros por defecto de scraping
 DEFAULT_SEARCH_ROLES = [
     "cientifico-de-datos",

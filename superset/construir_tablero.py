@@ -31,6 +31,7 @@ COLORES = {
     # Portales (orden fijo)
     "LinkedIn": PALETA[0], "ElEmpleo": PALETA[1], "Magneto": PALETA[2], "Talent.com": PALETA[3],
     "CompuTrabajo": PALETA[4], "GetOnBoard": PALETA[5], "Torre.ai": PALETA[6], "Remotive": PALETA[7],
+    "Himalayas": "#0ea5e9", "Jobicy": "#14b8a6",
     # Mercados
     LOCAL: PALETA[0], INTERNACIONAL: PALETA[1],
     # Tipo de oferta
@@ -176,8 +177,9 @@ GRAFICOS = [
 ENCABEZADO = """### Observatorio de Empleo en Ciencia y Analítica de Datos
 
 Vacantes de **Ciencia, Ingeniería y Analítica de Datos** recolectadas cada mes en portales de empleo
-(CompuTrabajo, ElEmpleo, Get on Board, LinkedIn, Talent.com, Magneto y
-[Remotive](https://remotive.com)). Cada cifra se calcula sobre **ofertas distintas**; el tamaño de
+(CompuTrabajo, ElEmpleo, Get on Board, LinkedIn, Talent.com, Magneto,
+[Remotive](https://remotive.com), [Himalayas](https://himalayas.app) y [Jobicy](https://jobicy.com)).
+Cada cifra se calcula sobre **ofertas distintas**; el tamaño de
 muestra de cada mes está en *Base de cálculo*. Use los filtros de arriba para ver un mercado o un
 portal."""
 
@@ -197,14 +199,14 @@ LECTURA_PRIMAS = """#### Cómo leer las primas
 NOTAS = """#### Notas metodológicas
 
 - **Mercado local** = ofertas en Colombia sin salario en moneda extranjera; **internacional** = salario
-  en USD/EUR/GBP/CAD o portal de empleo remoto (Get on Board, Remotive, Torre.ai).
+  en USD/EUR/GBP/CAD o portal de empleo remoto (Get on Board, Remotive, Himalayas, Jobicy, Torre.ai).
 - Pocas ofertas internacionales publican salario: su mediana es **poco confiable** (ver su n).
 - **Habilidades** detectadas por reglas de texto sobre el título y la descripción de cada oferta.
 - Las ofertas de **LinkedIn** se enriquecieron con su descripción completa en octubre de 2026; las de
   **Talent.com** anteriores al 24-oct no tienen descripción, por lo que su demanda de habilidades está
   subestimada.
 - **Torre.ai** solo aporta datos de septiembre de 2026 (su API dejó de estar disponible);
-  **Magneto** y **Remotive** se incorporaron el 24-oct-2026.
+  **Magneto** y **Remotive** se incorporaron el 24-oct-2026; **Himalayas** y **Jobicy**, en diciembre de 2026.
 - La *diferencia frente a la mediana* compara medianas: **no** mide el efecto causal de una habilidad
   (no controla experiencia, rol ni empresa)."""
 

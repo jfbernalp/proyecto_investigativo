@@ -39,7 +39,7 @@ def sanitizar_dataframe_para_excel(df: pd.DataFrame) -> pd.DataFrame:
     return df_clean
 
 # Portales cuyas vacantes son remotas para empresas del exterior (pagan en moneda extranjera)
-PORTALES_INTERNACIONALES = {"Torre.ai", "GetOnBoard", "Remotive"}
+PORTALES_INTERNACIONALES = {"Torre.ai", "GetOnBoard", "Remotive", "Himalayas", "Jobicy"}
 MERCADO_INTERNACIONAL = "Mercado Internacional (Remoto - USD)"
 MERCADO_LOCAL = "Mercado Local (Colombia - COP)"
 # Solo palabras completas o símbolos: "cad" dentro de "No especificado" no es dólar canadiense.
